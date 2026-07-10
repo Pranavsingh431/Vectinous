@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root{
+    --bg:#ffffff; --card:#f7f7f8; --ink:#1a1a1e; --muted:#6b6b76; --line:#e6e6ea;
+    --green:#1f9d55; --amber:#c98a00; --red:#d64545; --accent:#5b6270; --accent-ink:#ffffff; --track:#ececef;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#17171b; --card:#202026; --ink:#ececf1; --muted:#9a9aa6; --line:#2b2b33;
+      --green:#3ec77b; --amber:#e0a52a; --red:#f06a6a; --accent:#6b7280; --accent-ink:#ffffff; --track:#26262d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;width:380px;background:var(--bg);color:var(--ink);
+    font:13.5px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:14px}
+  .head{display:flex;align-items:center;gap:8px;margin:0 0 2px}
+  .mark{width:20px;height:20px;flex:none}
+  h1{font-size:15px;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:11.5px;margin:0 0 12px}
+  .rowlead{color:var(--muted);font-size:10.5px;margin:2px 0 8px}
+  .pcap{font-size:11.5px;color:var(--muted)}
+  textarea{width:100%;min-height:52px;resize:vertical;padding:9px 10px;border:1px solid var(--line);
+    border-radius:10px;background:var(--card);color:var(--ink);font:inherit;outline:none}
+  textarea:focus{border-color:var(--accent)}
+  .row{display:flex;gap:7px;margin-top:8px;align-items:center}
+  button{padding:8px 14px;border:0;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    font-size:13px;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:500}
+  button:disabled{opacity:.5;cursor:default}
+  .spacer{flex:1}
+  .card{margin-top:13px;background:var(--card);border:1px solid var(--line);border-radius:13px;
+    padding:13px;display:none}
+  .vhead{display:flex;align-items:baseline;gap:8px}
+  .badge{font-size:14px;font-weight:700}
+  .pct{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .note{color:var(--muted);font-size:11.5px;margin:5px 0 11px}
+  .rows{display:flex;flex-direction:column;gap:6px}
+  .fr{display:grid;grid-template-columns:82px 1fr 24px;align-items:center;gap:8px}
+  .fl{font-size:11px;color:var(--muted)}
+  .bar{height:15px;background:var(--track);border-radius:5px;overflow:hidden}
+  .fill{height:100%;width:0;border-radius:5px;transition:width .45s ease}
+  .fv{font-size:11.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+  .answer{margin-top:12px;padding-top:11px;border-top:1px solid var(--line);font-size:13px}
+  .answer b{font-weight:700}
+  .crux{margin-top:7px;font-size:12px;color:var(--muted)}
+  .crux b{color:var(--ink)}
+  .suggest{margin-top:11px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px}
+  .suggest .tag{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .suggest .txt{font-size:12.5px;margin:5px 0 8px;color:var(--ink)}
+  .suggest .mini{font-size:11px;padding:5px 10px;border-radius:7px}
+  .foot{margin-top:11px;color:var(--muted);font-size:10.5px;line-height:1.4}
+  .key{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:10px}
+  .key input{width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:8px;
+    background:var(--bg);color:var(--ink);font:inherit;outline:none;margin:7px 0}
+  .key .lbl{font-size:12px;font-weight:600}
+  .key .hint{font-size:10.5px;color:var(--muted)}
+  .link{color:var(--accent);cursor:pointer;font-size:10.5px}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--track);
+    border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite;vertical-align:-1px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+  <div class="head">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <g stroke="var(--accent)" stroke-width="6" stroke-linecap="round">
+        <line x1="50" y1="52" x2="50" y2="26"/><line x1="50" y1="52" x2="72.5" y2="65"/><line x1="50" y1="52" x2="27.5" y2="65"/>
+      </g>
+      <g fill="var(--accent)"><circle cx="50" cy="26" r="6"/><circle cx="72.5" cy="65" r="6"/>
+        <circle cx="27.5" cy="65" r="6"/><circle cx="50" cy="52" r="7.5"/></g>
+    </svg>
+    <h1>Vectinous</h1>
+  </div>
+  <p class="sub">Is the AI's answer solid, or just your wording talking?</p>
+
+  <div class="key hidden" id="keybox">
+    <div class="lbl">Add your OpenRouter API key</div>
+    <input id="keyin" type="password" placeholder="sk-or-...">
+    <div class="row">
+      <button id="keysave">Save key</button>
+      <span class="hint">Stored locally in your browser. <span class="link" id="getkey">Get a key →</span></span>
+    </div>
+  </div>
+
+  <div id="main">
+    <textarea id="q" placeholder="Paste or type a yes/no or decision question…"></textarea>
+    <div class="row">
+      <button id="go">Check stability</button>
+      <button class="ghost" id="pull" title="Grab the question from the current ChatGPT/Claude tab">⤵ from page</button>
+      <span class="spacer"></span>
+      <span class="link" id="editkey">key</span>
+    </div>
+
+    <div class="card" id="card">
+      <div class="vhead"><span class="badge" id="badge"></span><span class="pct" id="pct"></span><span class="pcap" id="pcap"></span></div>
+      <div class="note" id="note"></div>
+      <div class="rowlead">Your question, asked 5 different ways. Each bar is the AI's 0–100 answer:</div>
+      <div class="rows" id="rows"></div>
+      <div class="answer" id="answer"></div>
+      <div class="crux" id="crux"></div>
+      <div class="suggest hidden" id="suggest">
+        <div class="tag">Beta · a cleaner way to ask</div>
+        <div class="txt" id="suggesttxt"></div>
+        <button class="ghost mini" id="copy">Copy</button>
+      </div>
+      <div class="foot">This checks whether your <b>wording</b> is steering the answer — not whether the
+        answer is <b>true</b>. Even a rock-steady answer can be wrong. Your prompt is never changed for you.</div>
+    </div>
+  </div>
+
+<script src="popup.js"></script>
+</body>
+</html>

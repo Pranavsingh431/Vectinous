@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectinous — Privacy Policy</title>
+<style>
+  body{max-width:720px;margin:40px auto;padding:0 20px;font:16px/1.6 -apple-system,system-ui,sans-serif;color:#1a1a1e}
+  h1{font-size:26px;margin-bottom:4px}
+  h2{font-size:18px;margin-top:28px}
+  .date{color:#666;font-size:14px}
+  code{background:#f2f2f4;padding:1px 5px;border-radius:4px;font-size:14px}
+  a{color:#10a37f}
+</style>
+</head>
+<body>
+  <h1>Vectinous — Privacy Policy</h1>
+  <p class="date">Effective date: 10 July 2026</p>
+
+  <p>Vectinous is a browser extension that estimates how much an AI chatbot's answer depends on the
+  wording of your question. This policy explains exactly what data it touches and where that data goes.
+  It is intentionally short because the extension is intentionally simple.</p>
+
+  <h2>What the extension stores</h2>
+  <ul>
+    <li><strong>Your OpenRouter API key</strong> — saved only in your browser via
+      <code>chrome.storage.local</code>. It is used solely to authenticate your own requests to OpenRouter.
+      It is never sent to the developer or to any server other than OpenRouter.</li>
+    <li><strong>The floating button's position</strong> — a small preference saved locally so the widget
+      stays where you put it.</li>
+  </ul>
+
+  <h2>What the extension sends, and to whom</h2>
+  <p>When you click <em>Check stability</em>, the question you entered (and several reworded variations of
+  it that the tool generates to measure framing) is sent to <strong>OpenRouter</strong>
+  (<a href="https://openrouter.ai">openrouter.ai</a>), which forwards it to a large language model to be
+  scored. This is the only external service the extension contacts, and it happens only when you actively
+  run a check. OpenRouter's handling of that request is governed by their own privacy policy.</p>
+
+  <h2>What the extension does NOT do</h2>
+  <ul>
+    <li>It does <strong>not</strong> collect analytics, telemetry, or usage tracking.</li>
+    <li>It does <strong>not</strong> send any data to the developer. There is no developer-operated server.</li>
+    <li>It does <strong>not</strong> sell or share your data with third parties.</li>
+    <li>It does <strong>not</strong> read or store your page content except the single question you choose
+      to analyze, at the moment you ask it to.</li>
+    <li>It does <strong>not</strong> load or execute any remote code; all code ships inside the extension.</li>
+  </ul>
+
+  <h2>Data retention</h2>
+  <p>Your API key and preferences remain in your browser until you remove them (via the extension, or by
+  uninstalling it). The developer stores nothing.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <strong>contact@evizenai.com</strong></p>
+</body>
+</html>
