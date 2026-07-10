@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Vectinous",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A floating check that tells you when an AI's answer is just your wording talking. Measures, never rewrites silently.",
   "action": {
     "default_popup": "popup.html",

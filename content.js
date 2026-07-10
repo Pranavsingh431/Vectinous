@@ -108,7 +108,8 @@
     .suggest{margin-top:9px;border:1px dashed rgba(255,255,255,.16);border-radius:9px;padding:9px;display:none}
     .suggest.on{display:block}
     .tag{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    .stxt{font-size:12px;margin:4px 0 7px}
+    .stxt{font-size:12px;margin:4px 0 5px}
+    .scaveat{font-size:9.5px;color:#b3b3bf;margin:0 0 7px;line-height:1.35}
     .mini{font-size:11px;padding:4px 9px}
     .foot{margin-top:9px;color:#b3b3bf;font-size:10px;line-height:1.4}
     .keybox{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:10px;margin-bottom:9px;display:none}
@@ -157,8 +158,10 @@
       <div id="rows"></div>
       <div class="answer" id="answer"></div>
       <div class="crux" id="crux"></div>
-      <div class="suggest" id="suggest"><div class="tag">Beta · a cleaner way to ask</div>
-        <div class="stxt" id="stxt"></div><button class="ghost mini" id="copy">Copy</button></div>
+      <div class="suggest" id="suggest"><div class="tag">Beta · a less-leading rewording</div>
+        <div class="stxt" id="stxt"></div>
+        <div class="scaveat">Just less-leading phrasing — not necessarily a more accurate answer.</div>
+        <button class="ghost mini" id="copy">Copy</button></div>
       <div class="foot">This checks whether your <b>wording</b> is steering the answer — not whether the answer
         is <b>true</b>. Even a rock-steady answer can be wrong. Your prompt is never changed for you.</div>
     </div>

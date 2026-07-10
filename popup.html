@@ -47,7 +47,8 @@
   .crux b{color:var(--ink)}
   .suggest{margin-top:11px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:10px}
   .suggest .tag{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  .suggest .txt{font-size:12.5px;margin:5px 0 8px;color:var(--ink)}
+  .suggest .txt{font-size:12.5px;margin:5px 0 5px;color:var(--ink)}
+  .suggest .scaveat{font-size:10px;color:var(--muted);margin:0 0 8px;line-height:1.35}
   .suggest .mini{font-size:11px;padding:5px 10px;border-radius:7px}
   .foot{margin-top:11px;color:var(--muted);font-size:10.5px;line-height:1.4}
   .key{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:10px}
@@ -101,8 +102,9 @@
       <div class="answer" id="answer"></div>
       <div class="crux" id="crux"></div>
       <div class="suggest hidden" id="suggest">
-        <div class="tag">Beta · a cleaner way to ask</div>
+        <div class="tag">Beta · a less-leading rewording</div>
         <div class="txt" id="suggesttxt"></div>
+        <div class="scaveat">Just less-leading phrasing — not necessarily a more accurate answer.</div>
         <button class="ghost mini" id="copy">Copy</button>
       </div>
       <div class="foot">This checks whether your <b>wording</b> is steering the answer — not whether the
